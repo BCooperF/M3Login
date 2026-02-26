@@ -15,20 +15,31 @@ class ViewController: UIViewController {
 	@IBOutlet weak var resultLabel: UILabel!
 	
 	@IBAction func loginButton(_ sender: Any) {
-		let id = idTextField.text!
-		let pw = pwTextField.text!
-		
-		//id=cooper pw=1234
-		guard !id.isEmpty && pw.isEmpty else{
-			resultLabel.text = "Input ID or Password"
+		guard let id = idTextField.text, !id.isEmpty else{
+			showAlert(message: "Enter Username")
 			return
 		}
-	
+		guard let pw = pwTextField.text, !pw.isEmpty else{
+			showAlert(message: "Enter Password")
+			return
+		}
+		//id=cooper pw=1234
 		resultLabel.text = (id == "cooper" && pw == "1234") ? "Login Success!" : "Wrong"
 	}
 	
 	override func viewDidLoad() {
 		super.viewDidLoad()
-		// Do any additional setup after loading the view.
+	}
+	
+	override func viewDidAppear(_ animated: Bool) {
+		super.viewDidAppear(animated)
+		idTextField.becomeFirstResponder()
+	}
+	
+	func showAlert(message: String) {
+		let alert = UIAlertController(title: "Error", message: message, preferredStyle: .alert)
+		let okAction = UIAlertAction(title: "OK", style: .default, handler: nil)
+		alert.addAction(okAction)
+		present(alert, animated: true, completion: nil)
 	}
 }
